@@ -32,13 +32,12 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const totalFlakes = 120;
-    const flakes = Array.from({ length: totalFlakes }, () => ({
+    const flakes = Array.from({ length: 130 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 1.5 + 0.5,      // Ukuran titik kecil (0.5px - 2px)
-      speedY: Math.random() * 0.7 + 0.3, // Kecepatan jatuh pelan & natural
-      speedX: Math.random() * 0.4 - 0.2, // Ayunan angin halus
+      r: Math.random() * 1.4 + 0.5,        // Ukuran titik-titik kecil (0.5px - 1.9px)
+      speedY: Math.random() * 0.65 + 0.25, // Kecepatan turun pelan & natural
+      speedX: Math.random() * 0.35 - 0.175,// Ayunan angin halus
       opacity: Math.random() * 0.6 + 0.3
     }));
 
@@ -47,6 +46,7 @@
       for (const f of flakes) {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        // Putih untuk dashboard gelap; ganti ke rgba(56, 189, 248, ...) jika dashboard putih/terang
         ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
         ctx.fill();
 
